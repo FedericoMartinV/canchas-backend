@@ -24,7 +24,7 @@ import jakarta.validation.Valid;
 import canchas.model.Usuario;
 import canchas.service.UsuarioService;
 
-@Tag(name = "Usuarios", description = "GestiÃ³n de usuarios del sistema: creaciÃ³n, consulta, actualizaciÃ³n y baja.")
+@Tag(name = "Usuarios", description = "Gestión de usuarios del sistema: creación, consulta, actualización y baja.")
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin(origins = "*")
@@ -43,7 +43,7 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.obtenerTodos());
     }
     
-    @Operation(summary = "Obtener usuario por ID", description = "Busca y devuelve un usuario especÃ­fico por su UUID.")
+    @Operation(summary = "Obtener usuario por ID", description = "Busca y devuelve un usuario específico por su UUID.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Usuario encontrado"),
         @ApiResponse(responseCode = "404", description = "Usuario no encontrado", content = @Content)
@@ -55,10 +55,10 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.obtenerPorId(id));
     }
     
-    @Operation(summary = "Crear usuario", description = "Registra un nuevo usuario. El campo `email` debe ser Ãºnico en el sistema.")
+    @Operation(summary = "Crear usuario", description = "Registra un nuevo usuario. El campo `email` debe ser único en el sistema.")
     @ApiResponses({
         @ApiResponse(responseCode = "201", description = "Usuario creado exitosamente"),
-        @ApiResponse(responseCode = "400", description = "Datos de entrada invÃ¡lidos", content = @Content)
+        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content)
     })
     @PostMapping
     public ResponseEntity<Usuario> crear(@Valid @RequestBody Usuario usuario) {
@@ -69,7 +69,7 @@ public class UsuarioController {
     @Operation(summary = "Actualizar usuario", description = "Actualiza todos los campos de un usuario existente.")
     @ApiResponses({
         @ApiResponse(responseCode = "200", description = "Usuario actualizado exitosamente"),
-        @ApiResponse(responseCode = "400", description = "Datos de entrada invÃ¡lidos", content = @Content),
+        @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content),
         @ApiResponse(responseCode = "404", description = "Usuario no encontrado", content = @Content)
     })
     @PutMapping("/{id}")

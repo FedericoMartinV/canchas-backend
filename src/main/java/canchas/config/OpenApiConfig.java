@@ -16,19 +16,17 @@ public class OpenApiConfig {
     public OpenAPI canchasOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Canchas FÃºtbol API")
+                        .title("Canchas Fútbol API")
                         .description("""
-                                API REST para el sistema de reservas de canchas de fÃºtbol.
+                                API REST para el sistema de reservas de canchas de fútbol.
                                 
                                 Permite gestionar **usuarios**, **canchas** y **reservas**.
-                                Al confirmar o cancelar una reserva se dispara el patrÃ³n Observer,
-                                que notifica automÃ¡ticamente al usuario y al administrador.
-                                
-                                > âš ï¸ La autenticaciÃ³n de login aÃºn no valida contraseÃ±as (pendiente Spring Security).
+                                Al confirmar o cancelar una reserva se dispara el patrón Observer,
+                                que notifica automáticamente al usuario y al administrador.
                                 """)
                         .version("1.0.0")
                         .contact(new Contact()
-                                .name("Canchas FÃºtbol")
+                                .name("Canchas Fútbol")
                                 .url("https://github.com/FedericoMartinV/canchas-backend")))
                 .servers(List.of(
                         new Server().url("http://localhost:8080").description("Servidor local de desarrollo")

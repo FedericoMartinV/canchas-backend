@@ -27,13 +27,13 @@ public class AuthController {
     }
     
     @Operation(
-        summary = "Iniciar sesiÃ³n",
+        summary = "Iniciar sesión",
         description = """
-            Autentica un usuario por email y devuelve sus datos bÃ¡sicos con el rol asignado.
+            Autentica un usuario por email y devuelve sus datos básicos con el rol asignado.
             
-            **âš ï¸ Importante:** la contraseÃ±a NO se valida en esta versiÃ³n. Cualquier usuario con
-            ese email podrÃ¡ autenticarse. Si el email contiene la palabra `admin`, el rol devuelto
-            serÃ¡ `ADMIN`; de lo contrario serÃ¡ `USER`.
+            **Importante:** la contraseña NO se valida en esta versión. Cualquier usuario con
+            ese email podrá autenticarse. Si el email contiene la palabra `admin`, el rol devuelto
+            será `ADMIN`; de lo contrario será `USER`.
             """,
         requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
             required = true,
@@ -58,7 +58,7 @@ public class AuthController {
         Usuario usuario = usuarioRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         
-        // Por ahora sin password validation (lo haremos despuÃ©s con Spring Security)
+        // Por ahora sin password validation (lo haremos después con Spring Security)
         LoginResponseDTO response = new LoginResponseDTO();
         response.setId(usuario.getId());
         response.setNombre(usuario.getNombre());
@@ -77,7 +77,7 @@ public class AuthController {
     
     @Operation(
         summary = "Registrar nuevo usuario",
-        description = "Crea un nuevo usuario en el sistema. El email debe ser Ãºnico.",
+        description = "Crea un nuevo usuario en el sistema. El email debe ser único.",
         requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(
             required = true,
             content = @Content(
@@ -104,7 +104,7 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<Usuario> register(@RequestBody Usuario usuario) {
         if (usuarioRepository.existsByEmail(usuario.getEmail())) {
-            throw new RuntimeException("El email ya estÃ¡ registrado");
+            throw new RuntimeException("El email ya está registrado");
         }
         Usuario nuevoUsuario = usuarioRepository.save(usuario);
         return ResponseEntity.ok(nuevoUsuario);
