@@ -24,7 +24,7 @@ import jakarta.validation.Valid;
 import canchas.model.Cancha;
 import canchas.service.CanchaService;
 
-@Tag(name = "Canchas", description = "GestiÃ³n de canchas de fÃºtbol: alta, modificaciÃ³n, baja y bÃºsqueda por tipo.")
+@Tag(name = "Canchas", description = "Gestión de canchas de fútbol: alta, modificación, baja y búsqueda por tipo.")
 @RestController
 @RequestMapping("/api/canchas")
 @CrossOrigin(origins = "*")
@@ -55,10 +55,10 @@ public class CanchaController {
 		return ResponseEntity.ok(canchaService.obtenerPorId(id));
 	}
 
-	@Operation(summary = "Crear cancha", description = "Registra una nueva cancha. El campo `tipo` determina su categorÃ­a (ej: `futbol5`, `futbol11`).")
+	@Operation(summary = "Crear cancha", description = "Registra una nueva cancha. El campo `tipo` determina su categoría (ej: `futbol5`, `futbol11`).")
 	@ApiResponses({
 		@ApiResponse(responseCode = "201", description = "Cancha creada exitosamente"),
-		@ApiResponse(responseCode = "400", description = "Datos de entrada invÃ¡lidos", content = @Content)
+		@ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content)
 	})
 	@PostMapping
 	public ResponseEntity<Cancha> crear(@Valid @RequestBody Cancha cancha) {
@@ -68,7 +68,7 @@ public class CanchaController {
 	@Operation(summary = "Actualizar cancha", description = "Actualiza todos los campos de una cancha existente.")
 	@ApiResponses({
 		@ApiResponse(responseCode = "200", description = "Cancha actualizada exitosamente"),
-		@ApiResponse(responseCode = "400", description = "Datos de entrada invÃ¡lidos", content = @Content),
+		@ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content),
 		@ApiResponse(responseCode = "404", description = "Cancha no encontrada", content = @Content)
 	})
 	@PutMapping("/{id}")
@@ -94,7 +94,7 @@ public class CanchaController {
 
 	@Operation(
 		summary = "Buscar canchas por tipo",
-		description = "Filtra canchas segÃºn su tipo. Valores tÃ­picos: `futbol5`, `futbol11`. El filtro es por coincidencia exacta (case-sensitive) segÃºn los valores cargados en la base de datos."
+		description = "Filtra canchas según su tipo. Valores tí­picos: `futbol5`, `futbol11`. El filtro es por coincidencia exacta (case-sensitive) según los valores cargados en la base de datos."
 	)
 	@ApiResponses({
 		@ApiResponse(responseCode = "200", description = "Lista de canchas del tipo indicado (puede ser vacÃ­a)")
