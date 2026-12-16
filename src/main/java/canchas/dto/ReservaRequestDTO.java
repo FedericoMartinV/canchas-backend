@@ -22,11 +22,11 @@ public class ReservaRequestDTO {
     @Schema(description = "Hora de fin en formato HH:mm (24 h). Debe ser posterior a horaInicio.", example = "19:00")
     private String horaFin;
     
-    // Constructor vacÃ­o
+    // Constructor vací­o
     public ReservaRequestDTO() {
     }
     
-    // Constructor con todos los parÃ¡metros
+    // Constructor con todos los parámetros
     public ReservaRequestDTO(String usuarioId, String canchaId, LocalDate fecha, 
                             String horaInicio, String horaFin) {
         this.usuarioId = usuarioId;

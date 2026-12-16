@@ -25,12 +25,12 @@ public class Usuario {
     @Column(nullable = false)
     private String apellido;
     
-    @Email(message = "Email invÃ¡lido")
+    @Email(message = "Email inválido")
     @NotBlank(message = "El email es obligatorio")
     @Column(nullable = false, unique = true)
     private String email;
     
-    @NotBlank(message = "El telÃ©fono es obligatorio")
+    @NotBlank(message = "El teléfono es obligatorio")
     @Column(nullable = false)
     private String telefono;
     

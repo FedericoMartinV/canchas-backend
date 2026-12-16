@@ -58,7 +58,7 @@ public class AuthController {
         Usuario usuario = usuarioRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
         
-        // Por ahora sin password validation (lo haremos despuÃ©s con Spring Security)
+        // Por ahora sin password validation (lo haremos después con Spring Security)
         LoginResponseDTO response = new LoginResponseDTO();
         response.setId(usuario.getId());
         response.setNombre(usuario.getNombre());

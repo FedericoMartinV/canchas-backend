@@ -97,7 +97,7 @@ public class CanchaController {
 		description = "Filtra canchas según su tipo. Valores tí­picos: `futbol5`, `futbol11`. El filtro es por coincidencia exacta (case-sensitive) según los valores cargados en la base de datos."
 	)
 	@ApiResponses({
-		@ApiResponse(responseCode = "200", description = "Lista de canchas del tipo indicado (puede ser vacÃ­a)")
+		@ApiResponse(responseCode = "200", description = "Lista de canchas del tipo indicado (puede ser vací­a)")
 	})
 	@GetMapping("/tipo/{tipo}")
 	public ResponseEntity<List<Cancha>> buscarPorTipo(
