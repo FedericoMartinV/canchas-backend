@@ -73,7 +73,7 @@ public class Reserva {
         this.observadores = new ArrayList<>();
     }
     
-    // MÃ©todos del patrÃ³n Observer
+    // Métodos del patrón Observer
     public void agregarObservador(Observador observador) {
         observadores.add(observador);
     }

@@ -21,7 +21,7 @@ public class Cancha {
     @Column(nullable = false)
     private String nombre;
     
-    @NotBlank(message = "La ubicaciÃ³n es obligatoria")
+    @NotBlank(message = "La ubicación es obligatoria")
     @Column(nullable = false)
     private String ubicacion;
     
